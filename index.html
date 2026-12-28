@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#e9e2d4" />
   <title>Accueil Brave — Sylvain</title>
   <style>
     :root {
-      --card: rgba(15, 23, 42, 0.72);
-      --card-inner: rgba(30, 41, 59, 0.75);
-      --border: rgba(255, 255, 255, 0.12);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --accent: #38bdf8;
-      --radius: 16px;
+      --sand-bg: #f3ede2;
+      --sand-warm: #e5d8c3;
+      --sea-deep: #133b5c;
+      --sea-mid: #1e6091;
+      --sea-accent: #168aad;
+      --card: rgba(255, 252, 245, 0.62);
+      --card-inner: rgba(244, 237, 224, 0.68);
+      --border: rgba(19, 59, 92, 0.14);
+      --text: #102a43;
+      --muted: #486581;
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,11 +25,13 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
-      min-height: 100vh;
-      padding: 18px 14px 32px;
+      min-height: 100dvh;
+      padding: 16px 14px 28px;
       background:
-        linear-gradient(160deg, rgba(15, 23, 42, 0.65), rgba(30, 41, 59, 0.85)),
-        radial-gradient(circle at 20% 20%, #334155 0%, #0f172a 70%);
+        radial-gradient(circle at 12% 14%, rgba(22, 138, 173, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(214, 178, 128, 0.36) 0%, transparent 48%),
+        radial-gradient(circle at 75% 88%, rgba(30, 96, 145, 0.18) 0%, transparent 52%),
+        linear-gradient(165deg, var(--sand-bg) 0%, var(--sand-warm) 55%, #dce8ee 100%);
       background-attachment: fixed;
     }
 
@@ -34,79 +40,84 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
-    /* En-tête */
+    /* En-tête (sans horloge doublon) */
     .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 4px 2px;
+      padding: 4px 4px 2px;
     }
 
     .header h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
+      font-size: 1.48rem;
+      font-weight: 750;
       letter-spacing: -0.02em;
+      color: var(--sea-deep);
     }
 
     .ephemeride {
       font-size: 0.9rem;
       color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .clock {
-      font-size: 1.15rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
+      margin-top: 2px;
     }
 
     /* Recherche Brave */
     .search-box {
       display: flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 253, 249, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
       border-radius: 999px;
       padding: 5px 5px 5px 16px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 24px rgba(19, 59, 92, 0.08);
     }
 
     .search-box input {
       flex: 1;
       border: none;
       background: transparent;
-      font-size: 0.98rem;
-      color: #0f172a;
+      font-size: 0.96rem;
+      color: var(--text);
       outline: none;
     }
 
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
     .search-box button {
-      background: #0f172a;
-      color: #fff;
+      background: var(--sea-deep);
+      color: #fdfaf3;
       border: none;
       border-radius: 999px;
       padding: 9px 18px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.2s ease;
     }
 
-    /* Cartes */
+    .search-box button:hover {
+      background: var(--sea-mid);
+    }
+
+    /* Bulles / Cartes */
     .card {
       background: var(--card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px 16px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(19, 59, 92, 0.06);
     }
 
     .card-title {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
+      color: var(--sea-deep);
       margin-bottom: 10px;
       display: flex;
       align-items: center;
@@ -123,14 +134,15 @@
 
     .weather-temp {
       font-size: 2rem;
-      font-weight: 700;
-      line-height: 1.1;
+      font-weight: 750;
+      line-height: 1.05;
+      color: var(--sea-deep);
     }
 
     .weather-desc {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .weather-meta {
@@ -144,9 +156,13 @@
       display: inline-block;
       margin-top: 10px;
       font-size: 0.85rem;
-      color: var(--accent);
+      color: var(--sea-mid);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 650;
+    }
+
+    .card-link:hover {
+      color: var(--sea-accent);
     }
 
     /* Bourse */
@@ -160,16 +176,18 @@
     .pill-link {
       background: var(--card-inner);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--sea-deep);
       text-decoration: none;
       font-size: 0.82rem;
       font-weight: 600;
       padding: 7px 12px;
-      border-radius: 10px;
+      border-radius: 11px;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .pill-link:hover {
-      border-color: var(--accent);
+      border-color: var(--sea-accent);
+      background: rgba(255, 253, 249, 0.85);
     }
 
     .sub-note {
@@ -188,15 +206,17 @@
     .group {
       background: var(--card-inner);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 11px 12px;
     }
 
     .group h3 {
-      font-size: 0.82rem;
-      color: var(--accent);
-      margin-bottom: 8px;
-      font-weight: 700;
+      font-size: 0.81rem;
+      color: var(--sea-mid);
+      margin-bottom: 6px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
     .group a {
@@ -204,11 +224,11 @@
       color: var(--text);
       text-decoration: none;
       font-size: 0.9rem;
-      padding: 4px 0;
+      padding: 3px 0;
     }
 
     .group a:hover {
-      color: var(--accent);
+      color: var(--sea-accent);
     }
   </style>
 </head>
@@ -216,11 +236,8 @@
   <div class="container">
     <!-- En-tête -->
     <header class="header">
-      <div>
-        <h1>Bonjour Sylvain 👋</h1>
-        <div id="ephemeride" class="ephemeride">Chargement de la date...</div>
-      </div>
-      <div id="clock" class="clock">--:--</div>
+      <h1>Bonjour Sylvain 👋</h1>
+      <div id="ephemeride" class="ephemeride">Chargement de la date...</div>
     </header>
 
     <!-- Champ de recherche Brave -->
@@ -247,13 +264,12 @@
     <!-- Bourse -->
     <section class="card">
       <div class="card-title">📈 Bourse & Places mondiales</div>
-      <!-- Widget TradingView compatible HTTPS / GitHub Pages -->
       <div class="tradingview-widget-container">
         <div class="tradingview-widget-container__widget"></div>
         <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
         {
           "width": "100%",
-          "height": 230,
+          "height": 220,
           "symbolsGroups": [
             {
               "name": "Indices",
@@ -269,7 +285,7 @@
           ],
           "showSymbolLogo": true,
           "isTransparent": true,
-          "colorTheme": "dark",
+          "colorTheme": "light",
           "locale": "fr"
         }
         </script>
@@ -333,12 +349,8 @@
       "01-06": "Épiphanie"
     };
 
-    function updateClock() {
+    function updateEphemeride() {
       const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      document.getElementById('clock').textContent = `${hh}:${mm}`;
-
       const dateStr = now.toLocaleDateString('fr-FR', {
         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
       });
@@ -347,8 +359,8 @@
       const capDate = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
       document.getElementById('ephemeride').textContent = fete ? `${capDate} • ${fete}` : capDate;
     }
-    updateClock();
-    setInterval(updateClock, 15000);
+    updateEphemeride();
+    setInterval(updateEphemeride, 60000);
 
     // === 2. MÉTÉO (Open-Meteo, sans clé API) ===
     const WMO = {
