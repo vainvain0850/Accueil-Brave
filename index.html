@@ -1,203 +1,393 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b2535">
-<title>Accueil Brave — Sylvain</title>
-<style>
-  :root{
-    --glass: rgba(7, 24, 35, .72);
-    --glass2: rgba(10, 31, 44, .84);
-    --text:#fff;
-    --muted:rgba(255,255,255,.72);
-    --line:rgba(255,255,255,.16);
-    --accent:#8ed8f7;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text)}
-  body{
-    min-height:100vh;
-    background:
-      linear-gradient(180deg,rgba(2,16,25,.38),rgba(2,16,25,.78)),
-      url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85")
-      center/cover fixed no-repeat;
-  }
-  .page{width:min(100%,760px);margin:auto;padding:28px 18px 34px}
-  .top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:24px}
-  .hello{font-size:clamp(1.45rem,5.5vw,2rem);font-weight:750;line-height:1.15}
-  .date{margin-top:8px;font-size:1rem;color:var(--muted);line-height:1.5}
-  .time{font-size:1.15rem;font-weight:700;color:#fff}
-  .week{display:block;font-size:.92rem;color:var(--accent);font-weight:650}
-  .search{
-    display:flex;align-items:center;gap:10px;
-    background:rgba(255,255,255,.95);border-radius:18px;padding:5px;
-    box-shadow:0 10px 35px rgba(0,0,0,.22);margin-bottom:16px
-  }
-  .search input{flex:1;border:0;outline:0;background:transparent;padding:13px 14px;font-size:1.05rem;color:#15222b;min-width:0}
-  .search button{border:0;border-radius:14px;background:#263b48;color:white;padding:12px 16px;font-size:1rem;font-weight:700}
-  .card{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:17px;margin-top:14px;box-shadow:0 12px 35px rgba(0,0,0,.18)}
-  .title{font-size:1.15rem;font-weight:750;margin-bottom:12px}
-  .weather-main{display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .weather-temp{font-size:2.2rem;font-weight:750}
-  .weather-desc{font-size:1rem;color:var(--muted)}
-  .weather-extra{font-size:.92rem;color:var(--muted);line-height:1.55}
-  .weather-link{display:inline-block;margin-top:13px;color:#fff;text-decoration:none;font-weight:700;border-bottom:1px solid rgba(255,255,255,.45)}
-  .stocks iframe{width:100%;border:0;background:rgba(255,255,255,.97);border-radius:12px;min-height:180px}
-  .shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .category{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:15px;padding:13px}
-  .category h3{font-size:.98rem;margin:0 0 8px;color:var(--accent)}
-  .category a{display:block;color:#fff;text-decoration:none;font-size:1rem;padding:5px 0}
-  .category a:hover{text-decoration:underline}
-  .note{font-size:.78rem;color:rgba(255,255,255,.55);margin-top:10px}
-  @media(max-width:520px){
-    .page{padding:24px 14px 28px}
-    .top{margin-bottom:20px}
-    .hello{font-size:1.55rem}
-    .date{font-size:.98rem}
-    .card{padding:16px;border-radius:18px}
-    .shortcuts{grid-template-columns:1fr}
-    .category a{font-size:1.08rem;padding:7px 0}
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Accueil Brave — Sylvain</title>
+  <style>
+    :root {
+      --card: rgba(15, 23, 42, 0.72);
+      --card-inner: rgba(30, 41, 59, 0.75);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 32px;
+      background:
+        linear-gradient(160deg, rgba(15, 23, 42, 0.65), rgba(30, 41, 59, 0.85)),
+        radial-gradient(circle at 20% 20%, #334155 0%, #0f172a 70%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* En-tête */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 4px 2px;
+    }
+
+    .header h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .ephemeride {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .clock {
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    /* Recherche Brave */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 999px;
+      padding: 5px 5px 5px 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 0.98rem;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .search-box button {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Cartes */
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Météo */
+    .weather-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .weather-temp {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .weather-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .weather-meta {
+      text-align: right;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Bourse */
+    .sbf-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill-link {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+
+    .pill-link:hover {
+      border-color: var(--accent);
+    }
+
+    .sub-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Raccourcis */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .group {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .group h3 {
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .group a {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 4px 0;
+    }
+
+    .group a:hover {
+      color: var(--accent);
+    }
+  </style>
 </head>
 <body>
-<main class="page">
-  <header class="top">
-    <div>
-      <div class="hello">Bonjour Sylvain 👋</div>
-      <div class="date" id="date">Chargement…</div>
-      <span class="week" id="week"></span>
-    </div>
-    <div class="time" id="time">--:--</div>
-  </header>
-
-  <form class="search" action="https://search.brave.com/search" method="get">
-    <input name="q" type="search" placeholder="Rechercher avec Brave…" autocomplete="off">
-    <button type="submit">Brave</button>
-  </form>
-
-  <section class="card">
-    <div class="title">🌦️ Météo</div>
-    <div class="weather-main">
+  <div class="container">
+    <!-- En-tête -->
+    <header class="header">
       <div>
-        <div class="weather-temp" id="temp">--°</div>
-        <div class="weather-desc" id="weatherDesc">Localisation en cours…</div>
+        <h1>Bonjour Sylvain 👋</h1>
+        <div id="ephemeride" class="ephemeride">Chargement de la date...</div>
       </div>
-      <div class="weather-extra" id="weatherExtra">Autorisez la localisation<br>pour une météo précise.</div>
-    </div>
-    <a class="weather-link" href="https://www.meteociel.fr/" target="_blank" rel="noopener">Voir MétéoCiel →</a>
-  </section>
+      <div id="clock" class="clock">--:--</div>
+    </header>
 
-  <section class="card stocks">
-    <div class="title">📈 Bourse</div>
-    <iframe
-      title="Flux bourse"
-      src="https://www.cafedelabourse.com/feed"
-      loading="lazy">
-    </iframe>
-    <div class="note">Le contenu dépend de la disponibilité du site source.</div>
-  </section>
+    <!-- Champ de recherche Brave -->
+    <form class="search-box" action="https://search.brave.com/search" method="GET">
+      <input type="text" name="q" placeholder="Rechercher avec Brave..." autocomplete="off" />
+      <button type="submit">Brave</button>
+    </form>
 
-  <section class="card">
-    <div class="title">Mes raccourcis</div>
-    <div class="shortcuts">
-      <div class="category">
-        <h3>Bourse</h3>
-        <a href="https://www.lefigaro.fr/bourse" target="_blank" rel="noopener">Le Figaro Bourse</a>
+    <!-- Météo -->
+    <section class="card">
+      <div class="card-title">🌦️ Météo</div>
+      <div class="weather-row">
+        <div>
+          <div id="w-temp" class="weather-temp">--°</div>
+          <div id="w-desc" class="weather-desc">Localisation en cours...</div>
+        </div>
+        <div id="w-meta" class="weather-meta">
+          Données Open-Meteo
+        </div>
       </div>
-      <div class="category">
-        <h3>Informations</h3>
-        <a href="https://www.20minutes.fr/" target="_blank" rel="noopener">20 Minutes</a>
-      </div>
-      <div class="category">
-        <h3>Courses</h3>
-        <a href="https://www.carrefour.fr/" target="_blank" rel="noopener">Carrefour</a>
-        <a href="https://www.intermarche.com/" target="_blank" rel="noopener">Intermarché</a>
-        <a href="https://www.ikea.com/fr/fr/" target="_blank" rel="noopener">Ikea</a>
-      </div>
-      <div class="category">
-        <h3>Santé</h3>
-        <a href="https://www.doctolib.fr/" target="_blank" rel="noopener">Doctolib</a>
-      </div>
-      <div class="category">
-        <h3>Social</h3>
-        <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.pinterest.fr/" target="_blank" rel="noopener">Pinterest</a>
-      </div>
-    </div>
-  </section>
-</main>
+      <a class="card-link" href="https://www.meteociel.fr/" target="_blank" rel="noopener">Voir MétéoCiel →</a>
+    </section>
 
-<script>
-const jours=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
-const mois=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-const fetes={
-"1-1":"Jour de l'An","1-2":"Saint Basile","1-3":"Sainte Geneviève","1-4":"Saint Odilon","1-5":"Saint Edouard","1-6":"Saint Mélaine","1-7":"Saint Raymond","1-8":"Saint Lucien","1-9":"Sainte Alix","1-10":"Saint Guillaume","1-11":"Saint Paulin","1-12":"Sainte Tatiana","1-13":"Sainte Yvette","1-14":"Sainte Nina","1-15":"Saint Rémi","1-16":"Saint Marcel","1-17":"Sainte Roseline","1-18":"Sainte Prisca","1-19":"Saint Marius","1-20":"Saint Sébastien","1-21":"Sainte Agnès","1-22":"Saint Vincent","1-23":"Saint Barnard","1-24":"Saint François de Sales","1-25":"Saint Paul","1-26":"Sainte Paule","1-27":"Sainte Angèle","1-28":"Saint Thomas d'Aquin","1-29":"Saint Gildas","1-30":"Sainte Martine","1-31":"Sainte Marcelle",
-"2-1":"Sainte Ella","2-2":"Présentation","2-3":"Saint Blaise","2-4":"Sainte Véronique","2-5":"Sainte Agathe","2-6":"Saint Gaston","2-7":"Sainte Eugénie","2-8":"Sainte Jacqueline","2-9":"Sainte Apolline","2-10":"Saint Arnaud","2-11":"Notre-Dame de Lourdes","2-12":"Saint Félix","2-13":"Sainte Béatrice","2-14":"Saint Valentin","2-15":"Saint Claude","2-16":"Sainte Julienne","2-17":"Saint Alexis","2-18":"Sainte Bernadette","2-19":"Saint Gabin","2-20":"Sainte Aimée","2-21":"Saint Pierre-Damien","2-22":"Sainte Isabelle","2-23":"Saint Lazare","2-24":"Saint Modeste","2-25":"Saint Roméo","2-26":"Saint Nestor","2-27":"Sainte Honorine","2-28":"Saint Romain","2-29":"Saint Auguste",
-"3-1":"Saint Aubin","3-2":"Saint Charles le Bon","3-3":"Saint Guénolé","3-4":"Saint Casimir","3-5":"Sainte Olive","3-6":"Sainte Colette","3-7":"Sainte Félicité","3-8":"Saint Jean de Dieu","3-9":"Sainte Françoise","3-10":"Saint Vivien","3-11":"Sainte Rosine","3-12":"Sainte Justine","3-13":"Sainte Rodrigue","3-14":"Sainte Mathilde","3-15":"Sainte Louise de Marillac","3-16":"Sainte Bénédicte","3-17":"Saint Patrick","3-18":"Saint Cyrille","3-19":"Saint Joseph","3-20":"Saint Herbert","3-21":"Sainte Clémence","3-22":"Sainte Léa","3-23":"Saint Victorien","3-24":"Sainte Catherine de Suède","3-25":"Annonciation","3-26":"Sainte Larissa","3-27":"Saint Habib","3-28":"Saint Gontran","3-29":"Sainte Gwladys","3-30":"Saint Amédée","3-31":"Saint Benjamin",
-"4-1":"Saint Hugues","4-2":"Sainte Sandrine","4-3":"Saint Richard","4-4":"Saint Isidore","4-5":"Sainte Irène","4-6":"Saint Marcellin","4-7":"Saint Jean-Baptiste de la Salle","4-8":"Sainte Julie","4-9":"Saint Gautier","4-10":"Saint Fulbert","4-11":"Saint Stanislas","4-12":"Saint Jules","4-13":"Sainte Ida","4-14":"Saint Maxime","4-15":"Saint Paterne","4-16":"Saint Benoît-Joseph","4-17":"Saint Anicet","4-18":"Saint Parfait","4-19":"Sainte Emma","4-20":"Sainte Odette","4-21":"Saint Anselme","4-22":"Saint Alexandre","4-23":"Saint Georges","4-24":"Saint Fidèle","4-25":"Saint Marc","4-26":"Sainte Alida","4-27":"Sainte Zita","4-28":"Sainte Valérie","4-29":"Sainte Catherine de Sienne","4-30":"Saint Robert",
-"5-1":"Fête du Travail","5-2":"Saint Boris","5-3":"Saints Philippe et Jacques","5-4":"Saint Sylvain","5-5":"Sainte Judith","5-6":"Sainte Prudence","5-7":"Sainte Gisèle","5-8":"Victoire 1945","5-9":"Saint Pacôme","5-10":"Sainte Solange","5-11":"Sainte Estelle","5-12":"Saint Achille","5-13":"Sainte Rolande","5-14":"Saint Matthias","5-15":"Sainte Denise","5-16":"Saint Honoré","5-17":"Saint Pascal","5-18":"Saint Eric","5-19":"Saint Yves","5-20":"Saint Bernardin","5-21":"Saint Constantin","5-22":"Sainte Émile","5-23":"Saint Didier","5-24":"Saint Donatien","5-25":"Sainte Sophie","5-26":"Saint Bérenger","5-27":"Saint Augustin de Cantorbéry","5-28":"Saint Germain","5-29":"Saint Aymard","5-30":"Sainte Jeanne d'Arc","5-31":"Visitation",
-"6-1":"Saint Justin","6-2":"Sainte Blandine","6-3":"Saint Kevin","6-4":"Sainte Clotilde","6-5":"Saint Igor","6-6":"Saint Norbert","6-7":"Saint Gilbert","6-8":"Saint Médard","6-9":"Sainte Diane","6-10":"Saint Landry","6-11":"Saint Barnabé","6-12":"Saint Guy","6-13":"Saint Antoine de Padoue","6-14":"Saint Elisée","6-15":"Sainte Germaine","6-16":"Saint Jean-François Régis","6-17":"Saint Hervé","6-18":"Saint Léonce","6-19":"Saint Romuald","6-20":"Sainte Silvère","6-21":"Fête de la Musique","6-22":"Saint Alban","6-23":"Sainte Audrey","6-24":"Saint Jean-Baptiste","6-25":"Saint Prosper","6-26":"Saint Anthelme","6-27":"Saint Fernand","6-28":"Saint Irénée","6-29":"Saints Pierre et Paul","6-30":"Saint Martial",
-"7-1":"Saint Thierry","7-2":"Saint Martinien","7-3":"Saint Thomas","7-4":"Saint Florent","7-5":"Saint Antoine-Marie Zaccaria","7-6":"Sainte Mariette","7-7":"Saint Raoul","7-8":"Saint Thibaut","7-9":"Sainte Amandine","7-10":"Saint Ulrich","7-11":"Saint Benoît","7-12":"Saint Olivier","7-13":"Saint Henri et Saint Joël","7-14":"Fête Nationale","7-15":"Saint Donald","7-16":"Notre-Dame du Mont-Carmel","7-17":"Sainte Charlotte","7-18":"Saint Frédéric","7-19":"Sainte Arsène","7-20":"Sainte Marina","7-21":"Saint Victor","7-22":"Sainte Marie-Madeleine","7-23":"Sainte Brigitte","7-24":"Sainte Christine","7-25":"Saint Jacques","7-26":"Sainte Anne et Saint Joachim","7-27":"Sainte Nathalie","7-28":"Saint Samson","7-29":"Sainte Marthe","7-30":"Sainte Juliette","7-31":"Saint Ignace de Loyola",
-"8-1":"Saint Alphonse","8-2":"Saint Julien Eymard","8-3":"Sainte Lydie","8-4":"Saint Jean-Marie Vianney","8-5":"Saint Abel","8-6":"Transfiguration","8-7":"Saint Gaétan","8-8":"Saint Dominique","8-9":"Saint Amour","8-10":"Saint Laurent","8-11":"Sainte Claire","8-12":"Sainte Clarisse","8-13":"Saint Hippolyte","8-14":"Saint Evrard","8-15":"Assomption","8-16":"Saint Armel","8-17":"Saint Hyacinthe","8-18":"Sainte Hélène","8-19":"Saint Jean Eudes","8-20":"Saint Bernard","8-21":"Saint Christophe","8-22":"Saint Fabrice","8-23":"Sainte Rose de Lima","8-24":"Saint Barthélémy","8-25":"Saint Louis","8-26":"Sainte Natacha","8-27":"Sainte Monique","8-28":"Saint Augustin","8-29":"Sainte Sabine","8-30":"Sainte Fiacre","8-31":"Saint Aristide",
-"9-1":"Saint Gilles","9-2":"Sainte Ingrid","9-3":"Saint Grégoire","9-4":"Sainte Rosalie","9-5":"Sainte Raïssa","9-6":"Saint Bertrand","9-7":"Sainte Reine","9-8":"Nativité de Notre-Dame","9-9":"Saint Alain","9-10":"Sainte Inès","9-11":"Saint Adelphe","9-12":"Saint Apollinaire","9-13":"Saint Aimé","9-14":"La Sainte-Croix","9-15":"Notre-Dame des Douleurs","9-16":"Sainte Edith","9-17":"Saint Renaud","9-18":"Sainte Nadège","9-19":"Sainte Émilie","9-20":"Saint Davy","9-21":"Saint Matthieu","9-22":"Saint Maurice","9-23":"Saint Constant","9-24":"Sainte Thècle","9-25":"Saint Hermann","9-26":"Saint Côme et Saint Damien","9-27":"Saint Vincent de Paul","9-28":"Saint Venceslas","9-29":"Saint Michel","9-30":"Saint Jérôme",
-"10-1":"Sainte Thérèse de l'Enfant-Jésus","10-2":"Saint Léger","10-3":"Saint Gérard","10-4":"Saint François d'Assise","10-5":"Sainte Fleur","10-6":"Saint Bruno","10-7":"Saint Serge","10-8":"Sainte Pélagie","10-9":"Saint Denis","10-10":"Saint Ghislain","10-11":"Saint Firmin","10-12":"Saint Wilfried","10-13":"Saint Géraud","10-14":"Saint Juste","10-15":"Sainte Thérèse d'Avila","10-16":"Sainte Edwige","10-17":"Saint Baudouin","10-18":"Saint Luc","10-19":"Sainte Laure","10-20":"Sainte Adeline","10-21":"Sainte Céline","10-22":"Sainte Elodie","10-23":"Saint Jean de Capistran","10-24":"Saint Florentin","10-25":"Saint Crépin","10-26":"Saint Dimitri","10-27":"Sainte Emeline","10-28":"Saint Simon et Saint Jude","10-29":"Saint Narcisse","10-30":"Saint Bienvenu","10-31":"Saint Quentin",
-"11-1":"Toussaint","11-2":"Défunts","11-3":"Saint Hubert","11-4":"Saint Charles Borromée","11-5":"Sainte Sylvie","11-6":"Sainte Bertille","11-7":"Sainte Carine","11-8":"Saint Geoffroy","11-9":"Saint Théodore","11-10":"Saint Léon","11-11":"Armistice 1918","11-12":"Saint Christian","11-13":"Saint Brice","11-14":"Saint Sidoine","11-15":"Saint Albert","11-16":"Sainte Marguerite","11-17":"Sainte Elisabeth de Hongrie","11-18":"Sainte Aude","11-19":"Saint Tanguy","11-20":"Saint Edmond","11-21":"Présentation de Marie","11-22":"Sainte Cécile","11-23":"Saint Clément","11-24":"Sainte Flora","11-25":"Sainte Catherine","11-26":"Sainte Delphine","11-27":"Saint Séverin","11-28":"Saint Jacques de la Marche","11-29":"Saint Saturnin","11-30":"Saint André",
-"12-1":"Sainte Florence","12-2":"Sainte Viviane","12-3":"Saint François-Xavier","12-4":"Sainte Barbara","12-5":"Saint Gérald","12-6":"Saint Nicolas","12-7":"Saint Ambroise","12-8":"Immaculée Conception","12-9":"Saint Pierre Fourier","12-10":"Saint Romaric","12-11":"Saint Daniel","12-12":"Sainte Chantal","12-13":"Sainte Lucie","12-14":"Sainte Odile","12-15":"Sainte Ninon","12-16":"Sainte Alice","12-17":"Saint Judicaël","12-18":"Saint Gatien","12-19":"Saint Urbain","12-20":"Saint Théophile","12-21":"Saint Pierre Canisius","12-22":"Sainte Françoise-Xavière","12-23":"Saint Armand","12-24":"Sainte Adèle","12-25":"Noël","12-26":"Saint Etienne","12-27":"Saint Jean","12-28":"Saints Innocents","12-29":"Saint David","12-30":"Saint Roger","12-31":"Saint Sylvestre"
-};
-function isoWeek(d){
-  const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
-  const day=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-day);
-  const y=new Date(Date.UTC(x.getUTCFullYear(),0,1));
-  return Math.ceil((((x-y)/86400000)+1)/7);
-}
-function updateClock(){
-  const d=new Date();
-  document.getElementById("date").textContent=`${jours[d.getDay()]} ${d.getDate()} ${mois[d.getMonth()]} ${d.getFullYear()}`;
-  const key=`${d.getMonth()+1}-${d.getDate()}`;
-  document.getElementById("week").textContent=`Semaine ${isoWeek(d)} · Fête : ${fetes[key]||"—"}`;
-  document.getElementById("time").textContent=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
-}
-updateClock();setInterval(updateClock,1000);
+    <!-- Bourse -->
+    <section class="card">
+      <div class="card-title">📈 Bourse & Places mondiales</div>
+      <!-- Widget TradingView compatible HTTPS / GitHub Pages -->
+      <div class="tradingview-widget-container">
+        <div class="tradingview-widget-container__widget"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
+        {
+          "width": "100%",
+          "height": 230,
+          "symbolsGroups": [
+            {
+              "name": "Indices",
+              "originalName": "Indices",
+              "symbols": [
+                { "name": "EURONEXT:PX1", "displayName": "CAC 40" },
+                { "name": "TVC:SX5E", "displayName": "Euro Stoxx 50" },
+                { "name": "FOREXCOM:SPXUSD", "displayName": "S&P 500" },
+                { "name": "FOREXCOM:NSXUSD", "displayName": "Nasdaq 100" },
+                { "name": "TVC:NI225", "displayName": "Nikkei 225" }
+              ]
+            }
+          ],
+          "showSymbolLogo": true,
+          "isTransparent": true,
+          "colorTheme": "dark",
+          "locale": "fr"
+        }
+        </script>
+      </div>
+      <div class="sbf-links">
+        <a class="pill-link" href="https://www.boursorama.com/bourse/actions/palmares/france/page-1?france_filter%5Bmarket%5D=1rPXSBF" target="_blank" rel="noopener">▲▼ Palmarès SBF 120 (Boursorama)</a>
+        <a class="pill-link" href="https://bourse.lefigaro.fr/indices-actions/sbf-120" target="_blank" rel="noopener">SBF 120 (Le Figaro)</a>
+      </div>
+      <div class="sub-note">
+        Les palmarès hausses/baisses SBF 120 sont ouverts en accès direct (les sites boursiers bloquent l'affichage intégré dans une page externe).
+      </div>
+    </section>
 
-async function weather(lat,lon){
-  try{
-    const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`;
-    const r=await fetch(u); const d=await r.json(); const c=d.current;
-    const desc={0:"Ciel dégagé",1:"Peu nuageux",2:"Partiellement nuageux",3:"Couvert",45:"Brouillard",48:"Brouillard givrant",51:"Bruine",53:"Bruine",55:"Bruine",61:"Pluie faible",63:"Pluie",65:"Forte pluie",71:"Neige faible",73:"Neige",75:"Forte neige",80:"Averses",81:"Averses",82:"Fortes averses",95:"Orage",96:"Orage avec grêle",99:"Orage avec grêle"};
-    document.getElementById("temp").textContent=Math.round(c.temperature_2m)+"°C";
-    document.getElementById("weatherDesc").textContent=desc[c.weather_code]||"Conditions météo";
-    document.getElementById("weatherExtra").innerHTML=`Ressenti ${Math.round(c.apparent_temperature)}°C<br>Vent ${Math.round(c.wind_speed_10m)} km/h`;
-  }catch(e){document.getElementById("weatherDesc").textContent="Météo indisponible";}
-}
+    <!-- Raccourcis -->
+    <section class="card">
+      <div class="card-title">Mes raccourcis</div>
+      <div class="grid">
+        <div class="group">
+          <h3>Bourse</h3>
+          <a href="https://bourse.lefigaro.fr/" target="_blank" rel="noopener">Le Figaro Bourse</a>
+        </div>
+        <div class="group">
+          <h3>Informations</h3>
+          <a href="https://www.afp.com/fr" target="_blank" rel="noopener">AFP</a>
+          <a href="https://www.20minutes.fr/" target="_blank" rel="noopener">20 Minutes</a>
+        </div>
+        <div class="group">
+          <h3>Courses</h3>
+          <a href="https://www.carrefour.fr/" target="_blank" rel="noopener">Carrefour</a>
+          <a href="https://www.intermarche.com/" target="_blank" rel="noopener">Intermarché</a>
+          <a href="https://www.ikea.com/fr/fr/" target="_blank" rel="noopener">Ikea</a>
+        </div>
+        <div class="group">
+          <h3>Santé</h3>
+          <a href="https://www.doctolib.fr/" target="_blank" rel="noopener">Doctolib</a>
+        </div>
+        <div class="group">
+          <h3>Social</h3>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.pinterest.fr/" target="_blank" rel="noopener">Pinterest</a>
+        </div>
+      </div>
+    </section>
+  </div>
 
-function localisationParIP(){
-  // Repli : géolocalisation approximative par adresse IP (aucune permission nécessaire)
-  fetch("https://ipapi.co/json/")
-    .then(res=>res.json())
-    .then(data=>{
-      if(data.latitude && data.longitude){
-        weather(data.latitude,data.longitude);
-      } else {
-        throw new Error("Pas de coordonnées IP");
+  <script>
+    // === 1. ÉPHÉMÉRIDE (Fêtes du jour) ===
+    const FETES = {
+      "12-26": "St Étienne",
+      "12-27": "St Jean",
+      "12-28": "Sts Innocents",
+      "12-29": "St David",
+      "12-30": "St Roger",
+      "12-31": "St Sylvestre",
+      "01-01": "Jour de l'An",
+      "01-02": "St Basile",
+      "01-03": "Ste Geneviève",
+      "01-04": "St Odilon",
+      "01-05": "St Édouard",
+      "01-06": "Épiphanie"
+    };
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hh}:${mm}`;
+
+      const dateStr = now.toLocaleDateString('fr-FR', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+      const key = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const fete = FETES[key];
+      const capDate = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+      document.getElementById('ephemeride').textContent = fete ? `${capDate} • ${fete}` : capDate;
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    // === 2. MÉTÉO (Open-Meteo, sans clé API) ===
+    const WMO = {
+      0: "Ciel dégagé", 1: "Plutôt dégagé", 2: "Partiellement nuageux", 3: "Couvert",
+      45: "Brouillard", 48: "Brouillard givrant",
+      51: "Bruine légère", 53: "Bruine", 55: "Bruine forte",
+      61: "Pluie faible", 63: "Pluie modérée", 65: "Pluie forte",
+      71: "Neige faible", 73: "Neige modérée", 75: "Neige forte",
+      80: "Averses faibles", 81: "Averses", 82: "Forte averse",
+      95: "Orage"
+    };
+
+    async function loadWeather(lat, lon, label) {
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const c = data.current;
+        const d = data.daily;
+
+        document.getElementById('w-temp').textContent = `${Math.round(c.temperature_2m)}°`;
+        document.getElementById('w-desc').textContent = `${label} — ${WMO[c.weather_code] || "Variable"}`;
+        document.getElementById('w-meta').innerHTML =
+          `Min ${Math.round(d.temperature_2m_min[0])}° / Max ${Math.round(d.temperature_2m_max[0])}°<br>` +
+          `Ressenti ${Math.round(c.apparent_temperature)}° • Vent ${Math.round(c.wind_speed_10m)} km/h`;
+      } catch (e) {
+        document.getElementById('w-desc').textContent = "Météo indisponible pour le moment.";
       }
-    })
-    .catch(()=>{
-      document.getElementById("weatherDesc").textContent="Localisation refusée";
-      document.getElementById("weatherExtra").textContent="Cliquez sur MétéoCiel pour consulter la météo.";
-    });
-}
+    }
 
-if(navigator.geolocation){
-  navigator.geolocation.getCurrentPosition(
-    p=>weather(p.coords.latitude,p.coords.longitude),
-    ()=>localisationParIP(),
-    {enableHighAccuracy:false,timeout:8000}
-  );
-}else localisationParIP();  
-}else document.getElementById("weatherDesc").textContent="Géolocalisation non disponible";
-</script>
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        pos => loadWeather(pos.coords.latitude, pos.coords.longitude, "Position actuelle"),
+        () => loadWeather(48.8566, 2.3522, "Paris (localisation refusée)"),
+        { timeout: 6000 }
+      );
+    } else {
+      loadWeather(48.8566, 2.3522, "Paris");
+    }
+  </script>
 </body>
 </html>
